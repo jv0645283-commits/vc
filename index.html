@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Pergunta importante 😏</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #000, #1a1a1a);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    h1 {
+      margin-top: 120px;
+      font-size: 28px;
+    }
+
+    .buttons {
+      margin-top: 50px;
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    #sim {
+      background: #00c853;
+      color: white;
+    }
+
+    #nao {
+      background: #d50000;
+      color: white;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Você me dá hoje? 😌</h1>
+
+    <div class="buttons">
+      <button id="sim">SIM</button>
+      <button id="nao">NÃO</button>
+    </div>
+  </div>
+
+  <script>
+    const nao = document.getElementById("nao");
+    const sim = document.getElementById("sim");
+
+    function fugir() {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 80);
+
+      nao.style.left = x + "px";
+      nao.style.top = y + "px";
+    }
+
+    // PC
+    nao.addEventListener("mouseover", fugir);
+
+    // Celular
+    nao.addEventListener("touchstart", fugir);
+
+    sim.addEventListener("click", () => {
+      alert("Eu sabia 😏❤️");
+
+      // opcional: abrir WhatsApp
+      // window.location.href = "https://wa.me/55SEUNUMERO";
+    });
+  </script>
+
+</body>
+</html>
